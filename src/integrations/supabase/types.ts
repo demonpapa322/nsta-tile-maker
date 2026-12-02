@@ -22,6 +22,7 @@ export type Database = {
           id: string
           role: string
         }
+        ComputedFields: never
         Insert: {
           chat_id: string
           content?: string
@@ -53,6 +54,7 @@ export type Database = {
           id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_id: string
@@ -72,8 +74,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      cleanup_old_chats: { Args: never; Returns: undefined }
-      get_request_device_id: { Args: never; Returns: string }
+      cleanup_old_chats: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      get_request_device_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never
